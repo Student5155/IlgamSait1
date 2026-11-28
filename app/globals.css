@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite: #2b2f33;
+  --color-graphite-2: #353a3f;
+  --color-paper: #f4f2ee;
+  --color-sand: #ebe7df;
+  --color-terra: #c2552d;
+  --color-terra-dark: #a84722;
+  --color-steel: #5b6b78;
+  --color-ink: #1e1e1e;
+  --color-line: #dcd7cd;
+  --color-stock: #4a7c59;
+
+  --font-sans: var(--font-golos), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-geologica), var(--font-golos), system-ui, sans-serif;
+
+  --shadow-soft: 0 14px 34px -14px rgb(30 30 30 / 0.28), 0 2px 6px -2px rgb(30 30 30 / 0.08);
+  --shadow-lift: 0 22px 44px -16px rgb(30 30 30 / 0.34), 0 3px 8px -3px rgb(30 30 30 / 0.1);
+  --shadow-terra: 0 14px 30px -12px rgb(194 85 45 / 0.65), 0 2px 6px -2px rgb(194 85 45 / 0.3);
+}
+
+html {
+  /* Крупный текст на телефоне */
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Крупные заголовки: плотные, межстрочный 86%, трекинг в минус, строки стремятся к прямоугольнику */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "SHRP" 50;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: manual;
+}
+
+.display.whitespace-nowrap {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+/* Цена и «по телефону»: всегда одна строка, без переноса по слогам */
+.price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "SHRP" 20;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  /* Длинные названия сёл переносятся по слогам, а не вылезают за экран */
+  hyphens: auto;
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "SHRP" 35;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Движение: мягкое появление и параллакс ---------- */
+/* Класс .motion ставится до отрисовки, только если человек не просил убрать анимацию */
+
+.motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+[data-parallax] {
+  transform: scale(1.12);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+/* Плавная прокрутка (Lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
